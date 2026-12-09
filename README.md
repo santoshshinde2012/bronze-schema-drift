@@ -2,7 +2,7 @@
 
 ## What this demo does
 
-It runs the article's example on local Delta Lake tables. Three partner files land in Bronze through a reader that mimics Auto Loader's rescue mode. The old Silver step succeeds with empty customer codes. The demo then finds the change record by record, holds what a Silver contract cannot vouch for, shows a fallback hiding a conflict, and replays the held records through an approved adapter, twice.
+It runs an example on local Delta Lake tables. Three partner files land in Bronze through a reader that mimics Auto Loader's rescue mode. The old Silver step succeeds with empty customer codes. The demo then finds the change record by record, holds what a Silver contract cannot vouch for, shows a fallback hiding a conflict, and replays the held records through an approved adapter, twice.
 
 This uses the open-source `deltalake` library (delta-rs) on local disk. It is not a Databricks runtime and does not run Auto Loader.
 
@@ -110,8 +110,8 @@ deltalake 1.6.6 on local disk; not a Databricks runtime; reader mimics rescue mo
 
 ## What each step stands for
 
-| Step | In the article |
-|------|----------------|
+| Step | What it shows |
+|------|---------------|
 | 1 | "Keep the source, with its details": rescue-style landing. |
 | 2 | "Why the load passed": the old Silver step. |
 | 3 | "Compare each record with the approved schema". |
@@ -132,7 +132,7 @@ deltalake 1.6.6 on local disk; not a Databricks runtime; reader mimics rescue mo
 | `src/bronze_schema_drift/pipeline.py` | Promote, hold, replay, reconcile |
 | `src/bronze_schema_drift/repository.py` | Bronze, Silver and held records as Delta tables |
 | `src/bronze_schema_drift/demo.py` | Composition root: wires the pieces and prints the observed results |
-| `tests/` | Tests that lock the results the article quotes and cover batch replay behavior |
+| `tests/` | Tests that lock the results the demo reports and cover batch replay behavior |
 | `lake/` | Generated local Delta tables; excluded from Git |
 | `pyproject.toml` | Package metadata, dependencies, and pytest configuration |
 | `requirements.txt` | Editable install of the project and its development dependencies |
@@ -141,11 +141,7 @@ deltalake 1.6.6 on local disk; not a Databricks runtime; reader mimics rescue mo
 
 ## Databricks
 
-No notebook is included. The article links the Databricks pages for Auto Loader schema evolution and Delta schema updates. Behavior on a Databricks runtime was not tested; in particular, Auto Loader also rescues type and case mismatches, which this demo does not model.
-
-## Sources
-
-S347, S348 in the article ledger.
+No notebook is included. See the Databricks documentation on Auto Loader schema evolution and Delta schema updates. Behavior on a Databricks runtime was not tested; in particular, Auto Loader also rescues type and case mismatches, which this demo does not model.
 
 ## Support
 

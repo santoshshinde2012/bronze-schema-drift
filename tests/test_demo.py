@@ -1,4 +1,4 @@
-"""Lock the claims the article makes about the local run."""
+"""Lock the results of the local run."""
 from __future__ import annotations
 
 import pytest

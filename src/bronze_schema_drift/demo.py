@@ -1,4 +1,4 @@
-"""Run the article's example on local Delta tables and print what happened."""
+"""Run the example on local Delta tables and print what happened."""
 from __future__ import annotations
 
 import json
