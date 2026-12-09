@@ -1,6 +1,6 @@
 # Seed data
 
-Synthetic partner order files and reference data for the article's example. Nothing here is real.
+Synthetic partner order files and reference data for the example. Nothing here is real.
 
 - `landing/orders_0601.json`: the approved shape, with `customer_code`.
 - `landing/orders_0602.json`: the partner renamed the field to `account_code`, and one amount uses a decimal comma.
